@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pengulangan Angka</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #hasil {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+            min-height: 50px;
+        }
+        .output-item {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: white;
+            border-radius: 3px;
+            border: 1px solid #e0e0e0;
+        }
+        .keterangan {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .keterangan h4 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .keterangan ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Form Pengulangan Angka</h2>
+        
+        <div class="form-group">
+            <label for="inputAngka">Masukkan Nilai Angka:</label>
+            <input type="number" id="inputAngka" placeholder="Contoh: 20" min="1">
+        </div>
+        
+        <button onclick="prosesAngka()">Proses Pengulangan</button>
+        
+        <div id="hasil"></div>
+        
+        <div class="keterangan">
+            <h4>Ketentuan:</h4>
+            <ul>
+                <li>Jika angka habis dibagi 3 → tampilkan <strong>"TI"</strong></li>
+                <li>Jika angka habis dibagi 5 → tampilkan <strong>"Unindra"</strong></li>
+                <li>Jika angka habis dibagi 15 → tampilkan <strong>"WEB"</strong></li>
+                <li>Jika tidak memenuhi ketentuan → tampilkan angkanya</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function prosesAngka() {
+            // Mengambil nilai input dari form
+            var angka = document.getElementById("inputAngka").value;
+            var hasil = document.getElementById("hasil");
+            
+            // Validasi input
+            if (angka == "" || angka <= 0) {
+                hasil.innerHTML = "<p style='color: red;'>Mohon masukkan angka yang valid (lebih dari 0)!</p>";
+                return;
+            }
+            
+            // Konversi ke integer
+            var iterasi = parseInt(angka);
+            
+            // Inisialisasi output
+            var output = "<h3>Hasil Pengulangan dari 1 sampai " + iterasi + ":</h3>";
+            
+            // Pengulangan menggunakan for
+            for (var i = 1; i <= iterasi; i++) {
+                var teks = "";
+                
+                // Cek apakah habis dibagi 15 (harus dicek duluan karena 15 = 3 x 5)
+                if (i % 15 == 0) {
+                    teks = "WEB";
+                }
+                // Cek apakah habis dibagi 3
+                else if (i % 3 == 0) {
+                    teks = "TI";
+                }
+                // Cek apakah habis dibagi 5
+                else if (i % 5 == 0) {
+                    teks = "Unindra";
+                }
+                // Jika tidak memenuhi syarat, tampilkan angkanya
+                else {
+                    teks = i;
+                }
+                
+                output += "<div class='output-item'>" + i + " → " + teks + "</div>";
+            }
+            
+            output += "<p style='margin-top: 15px; font-weight: bold;'>Selesai.</p>";
+            
+            // Menampilkan hasil
+            hasil.innerHTML = output;
+        }
+        
+        // Untuk enter key pada input
+        document.getElementById("inputAngka").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                prosesAngka();
+            }
+        });
+    </script>
+</body>
+</html>
